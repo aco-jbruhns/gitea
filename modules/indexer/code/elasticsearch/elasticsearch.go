@@ -148,7 +148,7 @@ func (b *Indexer) addUpdate(ctx context.Context, catFileBatch git.CatFileBatch, 
 	var err error
 	if !update.Sized {
 		var stdout string
-		stdout, err = gitrepo.RunCmdString(ctx, repo, gitcmd.NewCommand("cat-file", "-s").AddDynamicArguments(update.BlobSha))
+		stdout, _, err = gitrepo.RunCmdString(ctx, repo, gitcmd.NewCommand("cat-file", "-s").AddDynamicArguments(update.BlobSha))
 		if err != nil {
 			return nil, err
 		}
@@ -393,7 +393,7 @@ func (b *Indexer) Search(ctx context.Context, opts *internal.SearchOptions) (int
 				elastic.NewHighlight().
 					Field("content").
 					Field("filename").
-					NumOfFragments(0). // return all highting content on fragments
+					NumOfFragments(0). // return all highlighting content on fragments
 					HighlighterType("fvh"),
 			).
 			Sort("_score", false).
@@ -426,7 +426,7 @@ func (b *Indexer) Search(ctx context.Context, opts *internal.SearchOptions) (int
 			elastic.NewHighlight().
 				Field("content").
 				Field("filename").
-				NumOfFragments(0). // return all highting content on fragments
+				NumOfFragments(0). // return all highlighting content on fragments
 				HighlighterType("fvh"),
 		).
 		Sort("_score", false).

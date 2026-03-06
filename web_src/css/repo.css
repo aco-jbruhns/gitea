@@ -95,8 +95,9 @@
   }
 }
 
-/* make all issue filter dropdown menus popup leftward, to avoid go out the viewport (right side) */
-.repository .filter.menu .ui.dropdown .menu {
+/* make all issue filter dropdown (user dashboard, repo issue list) menus popup leftward, to avoid go out the viewport (right side) */
+.list-header-filters .ui.dropdown .menu,
+.issue-list-toolbar .ui.dropdown .menu {
   max-height: 500px;
   max-width: 300px;
   overflow-x: hidden;
@@ -105,7 +106,8 @@
 }
 
 /* the label-filter is the first dropdown, it shouldn't be shown leftward, otherwise it may go out the viewport (left side) */
-.repository .filter.menu .ui.dropdown.label-filter .menu {
+.list-header-filters .ui.dropdown.label-filter .menu,
+.issue-list-toolbar .ui.dropdown.label-filter .menu {
   min-width: max-content;
   right: unset;
   left: 0;
@@ -770,10 +772,6 @@ td .commit-summary {
 }
 .repository #commits-table thead .sha {
   width: 200px;
-}
-
-.repository #commits-table.ui.basic.striped.table tbody tr:nth-child(2n) {
-  background-color: var(--color-light) !important;
 }
 
 .repository .data-table {
@@ -1971,7 +1969,15 @@ tbody.commit-list {
   padding-right: 0.5em; /* To match the alignment with the "required" label */
 }
 
-.search-fullname {
+.username-display {
+  max-width: 100%; /* the inner part might have "gt-ellipsis" */
+  min-width: 0; /* if it is the top flex container, "max-width" works; but if it is inside another flex container, the parent needs to handle the x-axis and here also needs "min-width" */
+  display: inline-flex;
+  gap: var(--gap-inline);
+  align-items: center;
+}
+
+.username-display > .username-fullname {
   color: var(--color-text-light-2);
 }
 
